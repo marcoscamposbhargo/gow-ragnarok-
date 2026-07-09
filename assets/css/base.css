@@ -1,0 +1,428 @@
+/* ==========================================================================
+   base.css — tokens, layout global, cabeçalho, rodapé
+   Um único arquivo compartilhado por todas as páginas.
+   ========================================================================== */
+
+/* Fonte fan-made "God of War" (arquivo local — não existe no Google Fonts).
+   Coloque o arquivo em assets/fonts/GODOFWAR.ttf (ou .woff2/.woff).
+   A ordem em src prioriza o formato mais leve que existir. */
+@font-face {
+  font-family: 'God of War';
+  src: url('../fonts/GODOFWAR.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta extraída da arte de Fimbulwinter (winter.jpeg):
+     aço glacial, gelo na sombra e iluminado, couro/bronze do Kratos,
+     o ouro do Atreus e a brasa + relâmpago como acentos. */
+
+  /* Frios — a base gelada da cena */
+  --basalto: #0a0e12;
+  /* Rocha nas sombras profundas / fundo */
+  --pedra: #111820;
+  /* Blocos e cartões principais */
+  --pedra-alta: #1a242e;
+  /* Destaques de elevação */
+  --gelo: #9fb6c2;
+  /* Neve/gelo na sombra — tom acinzentado azulado */
+  --gelo-claro: #d6e6ee;
+  /* Onde a luz bate direto no gelo */
+  --osso: #eef1f2;
+  /* Texto principal de alta legibilidade (branco levemente frio) */
+
+  /* Quentes — o calor humano contra o inverno */
+  --bronze: #a9793b;
+  /* Couro e metal do Kratos */
+  --bronze-luz: #d9a556;
+  /* Brilho do bronze — botões e links */
+  --ouro: #cda94f;
+  /* Túnica do Atreus */
+  --brasa: #c8452a;
+  /* A pequena fogueira / detalhes vermelhos */
+  --brasa-sombra: #3d140e;
+  --lago: #234b52;
+  /* Água/gelo sob a superfície */
+  --tempestade: #6d8593;
+  /* Céu de tempestade */
+  --relampago: #bcd7ff;
+  /* O raio elétrico ao fundo */
+
+  --borda: 1px solid rgb(150 178 190 / 0.15);
+  --sombra-baixa: 0 1px 0 rgb(255 255 255 / 0.02), 0 12px 32px rgb(0 0 0 / 0.5);
+  --sombra-alta: 0 24px 60px rgb(0 0 0 / 0.7);
+
+  /* Tipografia */
+  --display: 'God of War', 'Cinzel', 'Franklin Gothic Medium', Georgia, serif;
+  --texto: 'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dados: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+
+  --passo-1: clamp(1.75rem, 1.1rem + 3.2vw, 3.75rem);
+  --passo-2: clamp(1.35rem, 1rem + 1.4vw, 2rem);
+  --passo-3: 1.0625rem;
+  --passo-4: 0.8125rem;
+
+  /* Ritmo */
+  --gap: 1.25rem;
+  --largura: 68rem;
+  --altura-topo: 4.75rem;
+  --raio: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--texto);
+  font-size: var(--passo-3);
+  line-height: 1.65;
+  color: var(--osso);
+  background-color: var(--basalto);
+
+  /* Camadas do fundo (a primeira fica por cima):
+     1) escurece topo e base p/ legibilidade do texto e do header
+     2) tinge levemente de azul glacial + calor da brasa nos cantos
+     3) a arte de Fimbulwinter na base da pilha */
+  background-image:
+    linear-gradient(180deg, rgb(10 14 18 / 0.72) 0%, rgb(10 14 18 / 0.28) 40%, rgb(10 14 18 / 0.82) 100%),
+    radial-gradient(120% 80% at 50% -10%, rgb(35 75 82 / 0.28), transparent 62%),
+    radial-gradient(90% 65% at 100% 100%, rgb(200 69 42 / 0.16), transparent 70%),
+    url("../../image/winter.jpeg");
+
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--gelo-claro);
+  text-transform: uppercase;
+  /* Tratamento único: a fonte God of War fica uniforme em todos os títulos */
+}
+
+h1 {
+  font-size: var(--passo-1);
+}
+
+h2 {
+  font-size: var(--passo-2);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--bronze-luz);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--gelo-claro);
+}
+
+/* Foco visível */
+:focus-visible {
+  outline: 2px solid var(--bronze-luz);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--largura));
+  margin-inline: auto;
+}
+
+.pular-para-conteudo {
+  position: absolute;
+  left: -9999px;
+}
+
+.pular-para-conteudo:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  background: var(--osso);
+  color: var(--basalto);
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio);
+}
+
+/* --------------------------------------------------------------- cabeçalho */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(11 15 18 / 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--borda);
+}
+
+.topo__interno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.6rem;
+}
+
+/* Logo dentro do menu, no centro, com respiro dos links vizinhos. */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin-inline: 0.75rem;
+}
+
+/* Logotipo oficial (PNG com fundo transparente) — leva à página inicial.
+   max-height garante que ele nunca encoste nas bordas da barra. */
+.marca__logo {
+  display: block;
+  height: auto;
+  max-height: clamp(2.8rem, 2rem + 3.2vw, 4.5rem);
+  width: auto;
+  max-width: 100%;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.marca:hover .marca__logo,
+.marca:focus-visible .marca__logo {
+  transform: scale(1.04);
+  filter: brightness(1.12) drop-shadow(0 2px 10px rgb(104 133 148 / 0.4));
+}
+
+.marca span {
+  color: var(--bronze);
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu a:not(.marca) {
+  position: relative;
+  padding: 0.55rem 0.85rem;
+  font-size: var(--passo-4);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gelo);
+  border-radius: var(--raio);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu a:not(.marca):hover {
+  color: var(--osso);
+  background: rgb(173 119 50 / 0.14);
+}
+
+.menu a[aria-current='page']:not(.marca) {
+  color: var(--bronze-luz);
+}
+
+.menu a[aria-current='page']:not(.marca)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.85rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--bronze);
+}
+
+/* ------------------------------------------------------------------ blocos */
+main {
+  flex: 1;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.sobrancelha {
+  font-family: var(--dados);
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin: 0 0 0.9rem;
+}
+
+.painel {
+  background: linear-gradient(180deg, var(--pedra-alta), var(--pedra));
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-baixa);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  /* Suaviza o fundo caso fique sobreposto à imagem */
+}
+
+/* Assinatura da página */
+.runa {
+  border: 0;
+  height: 1.5rem;
+  margin: 2.5rem 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.runa::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(173 119 50 / 0.55), transparent);
+}
+
+.runa::after {
+  content: 'ᛉ';
+  position: relative;
+  padding: 0 0.9rem;
+  background: var(--basalto);
+  color: var(--bronze);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* -------------------------------------------------------------------- botão */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--dados);
+  font-size: var(--passo-4);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--basalto);
+  background: linear-gradient(180deg, var(--bronze-luz), var(--bronze));
+  border: 1px solid var(--bronze-luz);
+  border-radius: var(--raio);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.botao:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px var(--bronze-luz), 0 10px 26px rgb(173 119 50 / 0.25);
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--fantasma {
+  color: var(--gelo);
+  background: transparent;
+  border-color: rgb(150 178 190 / 0.35);
+}
+
+.botao--fantasma:hover {
+  color: var(--osso);
+  border-color: var(--gelo);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ rodapé */
+.rodape {
+  border-top: var(--borda);
+  padding-block: 2rem;
+  font-size: var(--passo-4);
+  color: rgb(150 178 190 / 0.7);
+  background: rgb(11 15 18 / 0.5);
+  /* Leve fundo para garantir leitura sobre a imagem */
+}
+
+.rodape__interno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  justify-content: space-between;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* ------------------------------------------- revelação progressiva (JS) */
+[data-revelar] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--atraso, 0ms);
+}
+
+[data-revelar].visivel {
+  opacity: 1;
+  transform: none;
+}
+
+.sem-js [data-revelar] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .topo__interno {
+    padding-block: 0.75rem;
+  }
+
+  .menu a {
+    padding: 0.5rem 0.6rem;
+  }
+}

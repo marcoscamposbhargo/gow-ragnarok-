@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"e:/WEB/PROJETO LEIAUT/gow-ragnarok/personagens.html\")",
+      "Bash(command -v magick convert)",
+      "Bash(magick -version)",
+      "Bash(py --version)",
+      "Bash(python -c \"import PIL; print\\('Pillow', PIL.__version__\\)\")",
+      "Bash(py -c \"import PIL; print\\('Pillow', PIL.__version__\\)\")",
+      "Bash(py _transp.py)",
+      "Bash(cd \"e:/WEB/PROJETO LEIAUT/gow-ragnarok/image\" && mv bot*.jpg logo-full-src.jpg && ls -la logo-full-src.jpg)",
+      "Bash(start \"\" \"e:/WEB/PROJETO LEIAUT/gow-ragnarok/index.html\")",
+      "Bash(py _pad.py)"
+    ],
+    "additionalDirectories": [
+      "E:\\WEB\\PROJETO LEIAUT\\gow-ragnarok\\image"
+    ]
+  }
+}

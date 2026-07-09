@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar — Ragnarök</title>
+  <meta name="description" content="Entre na lista de novidades do fã-site de God of War Ragnarök.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Karla:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/paginas.css">
+  <link rel="icon" type="image/jpeg" href="image/logo%20tipo.jpg">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__interno">
+      <nav class="menu" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="personagens.html">Personagens</a>
+        <a href="historia.html">História</a>
+        <a class="marca" href="index.html" aria-label="God of War Ragnarök — início"><img class="marca__logo" src="image/logo-ragnarok.png" alt="God of War Ragnarök"></a>
+        <a href="download.html">Onde jogar</a>
+        <a href="requisitos.html">Requisitos</a>
+        <a href="cadastro.html">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <p class="sobrancelha" data-revelar>Lista de novidades</p>
+    <h1 data-revelar>Criar cadastro</h1>
+    <p class="prosa" data-revelar>
+      Avisamos por e-mail quando algo novo entra no site. Um e-mail por vez, sem repasse a terceiros.
+    </p>
+
+    <hr class="runa">
+
+    <div class="painel" data-revelar>
+      <form class="form-grade" method="post" action="php/create_usuario.php">
+        <p class="recado" id="recado" hidden role="alert"></p>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required minlength="3" maxlength="120"
+                 autocomplete="name" placeholder="Ex.: João Batista">
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required maxlength="150"
+                 autocomplete="email" placeholder="voce@exemplo.com">
+        </div>
+
+        <div class="campo campo--ddd">
+          <label for="ddd">DDD</label>
+          <input type="text" id="ddd" name="ddd" required inputmode="numeric"
+                 pattern="[1-9][1-9]" maxlength="2" placeholder="81" autocomplete="tel-area-code">
+        </div>
+
+        <div class="campo campo--celular">
+          <label for="celular">Celular</label>
+          <input type="tel" id="celular" name="celular" required inputmode="tel"
+                 pattern="9?[0-9]{4}-?[0-9]{4}" maxlength="10" placeholder="99999-9999" autocomplete="tel-national">
+          <span class="dica">Com ou sem hífen. Só os 9 dígitos, sem o DDD.</span>
+        </div>
+
+        <div class="campo campo--metade">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required>
+            <option value="" selected disabled>Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+
+        <div class="campo campo--metade">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" name="cidade" required maxlength="80"
+                 autocomplete="address-level2" placeholder="Recife">
+          <span class="dica">Campo livre: uma lista fixa de cidades sempre deixa alguém de fora.</span>
+        </div>
+
+        <div class="campo">
+          <label for="plataforma">Onde você joga</label>
+          <select id="plataforma" name="plataforma" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="PS5">PlayStation 5</option>
+            <option value="PS4">PlayStation 4</option>
+            <option value="PC">PC</option>
+            <option value="NENHUMA">Ainda não joguei</option>
+          </select>
+        </div>
+
+        <!-- Armadilha para robôs. Humano nenhum vê ou preenche este campo. -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="site">Não preencha este campo</label>
+          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-acoes">
+          <button type="submit" class="botao">Criar cadastro</button>
+          <span class="dica">Você pode pedir a remoção dos seus dados a qualquer momento.</span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__interno">
+      <p>Fã-site não oficial · feito para estudo de HTML, CSS, JS e PHP.</p>
+      <p>God of War e Ragnarök são marcas de seus respectivos detentores.</p>
+    </div>
+  </footer>
+</body>
+</html>
